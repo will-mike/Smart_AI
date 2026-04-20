@@ -1,0 +1,84 @@
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+const Products = [
+  {
+    name: "Fish",
+    price: 1000,
+    description: "Cooked Fish",
+    quantity: 100,
+    category: "Fish",
+    image: "",
+  },
+  {
+    name: "Rice",
+    price: 2000,
+    description: "Hot smokey Jollof Rice",
+    quantity: 10,
+    category: "Jollof",
+    image: "",
+  },
+  {
+    name: "Yam",
+    price: 5000,
+    description: "Boiled yam",
+    quantity: 800,
+    category: "Porrigde Yam",
+    image: "",
+  },
+  {
+    name: "Spag",
+    price: 4000,
+    description: "Hot smokey Spag",
+    quantity: 100,
+    category: "Pasta",
+    image: "",
+  },
+];
+
+const Product = () => {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    // if (time >= 60) return;
+    const timer = setInterval(() => {
+      setTime((prevTime) => (prevTime >= 60 ? 0 : prevTime + 1));
+    }, 1000);
+
+    // clean up function
+    return () => clearInterval(timer);
+  }, [time]);
+
+  return (
+    <div className="bg-linear-to-br pt-20 text-white px-4 from-black to-green-900 min-h-screen">
+      <h1 className="text-2xl text-center">Our Products</h1>
+      {/* current time */}
+      <h2 className="text-4xl text-center">Current time: {time}</h2>
+      <div className="grid grid-cols-2">
+        {Products.map((product, index) => (
+          <div key={index} className="border border-white/20 rounded-lg my-4">
+            {/* product image  */}
+            <img
+              src={product.img}
+              alt={product.name}
+              className="w-full h-60 object-cover rounded-md"
+            />
+
+            {/* product name and description */}
+            <div className="p-4">
+              <Link to={`/product/${product.id}`}>
+                <p className="hover:underline text-2xl font-semibold cursor-pointer">
+                  {product.name}
+                </p>
+              </Link>
+              <p>{product.description}</p>
+              <p className="font-bold">₦{product.price}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Product;

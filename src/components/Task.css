@@ -1,0 +1,38 @@
+.input-style {
+  border: 1px solid brown;
+  width: 100%;
+  border-radius: 7px;
+  padding: 8px;
+}
+form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+button {
+  width: 50%;
+  padding: 10px;
+  background-color: brown;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: rgba(233, 18, 18, 0.435);
+}
+.form-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  padding: 10px;
+}
+.task-container {
+  flex: 1;
+}
